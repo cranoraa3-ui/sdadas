@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Auth Container -->
+        <div id="auth-container" class="auth-container">
+            <!-- Login Form -->
+            <div id="login-form" class="auth-form active">
+                <div class="form-wrapper">
+                    <h1>Login</h1>
+                    <form id="loginForm">
+                        <div class="form-group">
+                            <label for="login-email">Email</label>
+                            <input type="email" id="login-email" required placeholder="Enter your email">
+                        </div>
+                        <div class="form-group">
+                            <label for="login-password">Password</label>
+                            <input type="password" id="login-password" required placeholder="Enter your password">
+                        </div>
+                        <button type="submit" class="btn btn-primary">Login</button>
+                    </form>
+                    <div class="form-footer">
+                        <a href="#" onclick="switchForm('forgot-password')">Forgot Password?</a>
+                        <p>Don't have an account? <a href="#" onclick="switchForm('signup')">Sign Up</a></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Signup Form -->
+            <div id="signup-form" class="auth-form">
+                <div class="form-wrapper">
+                    <h1>Create Account</h1>
+                    <form id="signupForm">
+                        <div class="form-group">
+                            <label for="signup-name">Full Name</label>
+                            <input type="text" id="signup-name" required placeholder="Enter your name">
+                        </div>
+                        <div class="form-group">
+                            <label for="signup-email">Email</label>
+                            <input type="email" id="signup-email" required placeholder="Enter your email">
+                        </div>
+                        <div class="form-group">
+                            <label for="signup-password">Password</label>
+                            <input type="password" id="signup-password" required placeholder="At least 8 characters">
+                        </div>
+                        <div class="form-group">
+                            <label for="signup-confirm-password">Confirm Password</label>
+                            <input type="password" id="signup-confirm-password" required placeholder="Confirm password">
+                        </div>
+                        <button type="submit" class="btn btn-primary">Sign Up</button>
+                    </form>
+                    <div class="form-footer">
+                        <p>Already have an account? <a href="#" onclick="switchForm('login')">Login</a></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- OTP Verification Form -->
+            <div id="otp-form" class="auth-form">
+                <div class="form-wrapper">
+                    <h1>Verify Email</h1>
+                    <p class="otp-message">Enter the 6-digit code sent to your email</p>
+                    <form id="otpForm">
+                        <div class="otp-inputs">
+                            <input type="text" class="otp-input" maxlength="1" required>
+                            <input type="text" class="otp-input" maxlength="1" required>
+                            <input type="text" class="otp-input" maxlength="1" required>
+                            <input type="text" class="otp-input" maxlength="1" required>
+                            <input type="text" class="otp-input" maxlength="1" required>
+                            <input type="text" class="otp-input" maxlength="1" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Verify OTP</button>
+                    </form>
+                    <div class="form-footer">
+                        <p>Didn't receive code? <a href="#" onclick="resendOTP()">Resend OTP</a></p>
+                        <p><a href="#" onclick="switchForm('signup')">Back</a></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Forgot Password Form -->
+            <div id="forgot-password" class="auth-form">
+                <div class="form-wrapper">
+                    <h1>Forgot Password</h1>
+                    <form id="forgotPasswordForm">
+                        <div class="form-group">
+                            <label for="forgot-email">Email</label>
+                            <input type="email" id="forgot-email" required placeholder="Enter your email">
+                        </div>
+                        <button type="submit" class="btn btn-primary">Send Reset Code</button>
+                    </form>
+                    <div class="form-footer">
+                        <p><a href="#" onclick="switchForm('login')">Back to Login</a></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reset Password Form -->
+            <div id="reset-password" class="auth-form">
+                <div class="form-wrapper">
+                    <h1>Reset Password</h1>
+                    <p class="otp-message">Enter the 6-digit code sent to your email</p>
+                    <form id="resetPasswordForm">
+                        <div class="otp-inputs">
+                            <input type="text" class="otp-input" maxlength="1" required>
+                            <input type="text" class="otp-input" maxlength="1" required>
+                            <input type="text" class="otp-input" maxlength="1" required>
+                            <input type="text" class="otp-input" maxlength="1" required>
+                            <input type="text" class="otp-input" maxlength="1" required>
+                            <input type="text" class="otp-input" maxlength="1" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="new-password">New Password</label>
+                            <input type="password" id="new-password" required placeholder="At least 8 characters">
+                        </div>
+                        <div class="form-group">
+                            <label for="confirm-new-password">Confirm Password</label>
+                            <input type="password" id="confirm-new-password" required placeholder="Confirm password">
+                        </div>
+                        <button type="submit" class="btn btn-primary">Reset Password</button>
+                    </form>
+                    <div class="form-footer">
+                        <p><a href="#" onclick="switchForm('login')">Back to Login</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dashboard Container -->
+        <div id="dashboard-container" class="dashboard-container hidden">
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <div class="sidebar-header">
+                    <h2>Admin Panel</h2>
+                </div>
+                <nav class="sidebar-nav">
+                    <a href="#" class="nav-item active" data-section="dashboard">📊 Dashboard</a>
+                    <a href="#" class="nav-item" data-section="users">👥 Users</a>
+                    <a href="#" class="nav-item" data-section="products">📦 Products</a>
+                    <a href="#" class="nav-item" data-section="orders">🛒 Orders</a>
+                    <a href="#" class="nav-item" data-section="analytics">📈 Analytics</a>
+                    <a href="#" class="nav-item" data-section="settings">⚙️ Settings</a>
+                </nav>
+                <div class="sidebar-footer">
+                    <button id="logout-btn" class="btn btn-danger">Logout</button>
+                </div>
+            </aside>
+
+            <!-- Main Content -->
+            <main class="main-content">
+                <!-- Header -->
+                <header class="top-header">
+                    <div class="header-left">
+                        <h1 id="section-title">Dashboard</h1>
+                    </div>
+                    <div class="header-right">
+                        <div class="user-profile">
+                            <span id="user-name">User</span>
+                            <img id="user-avatar" src="https://via.placeholder.com/40" alt="User Avatar">
+                        </div>
+                    </div>
+                </header>
+
+                <!-- Dashboard Section -->
+                <section id="dashboard" class="content-section active">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon">👥</div>
+                            <div class="stat-info">
+                                <h3>Total Users</h3>
+                                <p class="stat-value">1,234</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">💰</div>
+                            <div class="stat-info">
+                                <h3>Total Revenue</h3>
+                                <p class="stat-value">$45,678</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">📦</div>
+                            <div class="stat-info">
+                                <h3>Products</h3>
+                                <p class="stat-value">567</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">🛒</div>
+                            <div class="stat-info">
+                                <h3>Orders</h3>
+                                <p class="stat-value">342</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="content-grid">
+                        <div class="chart-container">
+                            <h2>Revenue Overview</h2>
+                            <canvas id="revenueChart"></canvas>
+                        </div>
+                        <div class="chart-container">
+                            <h2>User Growth</h2>
+                            <canvas id="userChart"></canvas>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Users Section -->
+                <section id="users" class="content-section">
+                    <div class="section-header">
+                        <h2>User Management</h2>
+                        <button class="btn btn-primary" onclick="openModal('addUserModal')">+ Add User</button>
+                    </div>
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Role</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="users-table-body">
+                                <tr>
+                                    <td>1</td>
+                                    <td>John Doe</td>
+                                    <td>john@example.com</td>
+                                    <td>Admin</td>
+                                    <td><span class="badge badge-success">Active</span></td>
+                                    <td>
+                                        <button class="btn btn-sm btn-info">Edit</button>
+                                        <button class="btn btn-sm btn-danger">Delete</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Products Section -->
+                <section id="products" class="content-section">
+                    <div class="section-header">
+                        <h2>Product Management</h2>
+                        <button class="btn btn-primary" onclick="openModal('addProductModal')">+ Add Product</button>
+                    </div>
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Name</th>
+                                    <th>Category</th>
+                                    <th>Price</th>
+                                    <th>Stock</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="products-table-body">
+                                <tr>
+                                    <td>1</td>
+                                    <td>Product Name</td>
+                                    <td>Electronics</td>
+                                    <td>$99.99</td>
+                                    <td>50</td>
+                                    <td>
+                                        <button class="btn btn-sm btn-info">Edit</button>
+                                        <button class="btn btn-sm btn-danger">Delete</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Orders Section -->
+                <section id="orders" class="content-section">
+                    <div class="section-header">
+                        <h2>Order Management</h2>
+                    </div>
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Order ID</th>
+                                    <th>Customer</th>
+                                    <th>Amount</th>
+                                    <th>Status</th>
+                                    <th>Date</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="orders-table-body">
+                                <tr>
+                                    <td>#ORD001</td>
+                                    <td>Jane Smith</td>
+                                    <td>$299.99</td>
+                                    <td><span class="badge badge-warning">Pending</span></td>
+                                    <td>2026-04-25</td>
+                                    <td>
+                                        <button class="btn btn-sm btn-info">View</button>
+                                        <button class="btn btn-sm btn-success">Approve</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Analytics Section -->
+                <section id="analytics" class="content-section">
+                    <div class="analytics-grid">
+                        <div class="analytics-card">
+                            <h3>Conversion Rate</h3>
+                            <p class="analytics-value">3.2%</p>
+                            <p class="analytics-change positive">↑ 0.5% from last month</p>
+                        </div>
+                        <div class="analytics-card">
+                            <h3>Bounce Rate</h3>
+                            <p class="analytics-value">42%</p>
+                            <p class="analytics-change negative">↓ 2% from last month</p>
+                        </div>
+                        <div class="analytics-card">
+                            <h3>Avg. Session Duration</h3>
+                            <p class="analytics-value">4m 32s</p>
+                            <p class="analytics-change positive">↑ 45s from last month</p>
+                        </div>
+                        <div class="analytics-card">
+                            <h3>Page Views</h3>
+                            <p class="analytics-value">45.2K</p>
+                            <p class="analytics-change positive">↑ 12% from last month</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Settings Section -->
+                <section id="settings" class="content-section">
+                    <div class="settings-container">
+                        <h2>Settings</h2>
+                        <div class="settings-group">
+                            <h3>Account Settings</h3>
+                            <div class="setting-item">
+                                <label>Email Notifications</label>
+                                <input type="checkbox" checked>
+                            </div>
+                            <div class="setting-item">
+                                <label>Two-Factor Authentication</label>
+                                <input type="checkbox">
+                            </div>
+                            <div class="setting-item">
+                                <label>Marketing Emails</label>
+                                <input type="checkbox">
+                            </div>
+                        </div>
+                        <div class="settings-group">
+                            <h3>Security</h3>
+                            <button class="btn btn-primary">Change Password</button>
+                            <button class="btn btn-secondary">View Login History</button>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <script src="js/auth.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script src="js/utils.js"></script>
+</body>
+</html>
